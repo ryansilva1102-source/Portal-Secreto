@@ -41,6 +41,13 @@
                 <strong id="cont-beijo">0</strong>
                 <span class="contador-unidade">dias</span>
             </div>
+            {% if data_namoro %}
+            <div class="contador-box contador-namoro">
+                <span class="contador-titulo">💍 Namorando oficialmente há</span>
+                <strong id="cont-namoro">0</strong>
+                <span class="contador-unidade" id="cont-namoro-detalhe">dias</span>
+            </div>
+            {% endif %}
         </div>
 
         <hr>
@@ -50,13 +57,7 @@
         <button id="botao-surpresa">Sortear Rolê</button>
         <div id="resultado"></div>
         <img id="imagem-role" src="" alt="Imagem do rolê sorteado" style="display: none;">
-
-        <hr>
-
-        <button id="botao-namorados">
-            <span id="cofre-titulo">Surpresa do Dia dos Namorados 🔒</span>
-            <small id="cofre-contagem"></small>
-        </button>
+        <div id="emoji-role" style="display: none;"></div>
 
         <hr>
 
@@ -119,13 +120,6 @@
 
         <hr>
 
-        {% if data_namoro %}
-        <div class="namoro-box">
-            <span class="contador-titulo">💍 Oficialmente namorados há</span>
-            <div class="namoro-tempo" id="cont-namoro"></div>
-        </div>
-        {% endif %}
-
         <div class="pergunta-final">
             <h3>Promete continuar me aturando por muitos e muitos anos?</h3>
             <div class="botoes-pergunta">
@@ -172,13 +166,12 @@
             if (agora.getDate() < inicio.getDate()) meses--;
             const anos = Math.floor(meses / 12);
             meses = meses % 12;
-            const dias = diasDesde("{{ data_namoro }}");
             const partes = [];
             if (anos) partes.push(anos + (anos === 1 ? ' ano' : ' anos'));
             if (meses) partes.push(meses + (meses === 1 ? ' mês' : ' meses'));
-            document.getElementById('cont-namoro').innerHTML =
-                '<strong>' + dias + '</strong> dias' +
-                (partes.length ? '<small>(' + partes.join(' e ') + ')</small>' : '');
+            document.getElementById('cont-namoro').innerText = diasDesde("{{ data_namoro }}");
+            document.getElementById('cont-namoro-detalhe').innerText =
+                'dias' + (partes.length ? ' (' + partes.join(' e ') + ')' : '');
         }
         atualizarNamoro();
         {% endif %}
@@ -236,7 +229,9 @@
             botaoSurpresa.disabled = true;
             resultado.classList.remove('vencedor'); 
             const imgRole = document.getElementById('imagem-role');
-            imgRole.style.display = "none"; 
+            const emojiRole = document.getElementById('emoji-role');
+            imgRole.style.display = "none";
+            emojiRole.style.display = "none";
 
             roletaInterval = setInterval(() => {
                 let roleAleatorio = listaRoles[Math.floor(Math.random() * listaRoles.length)];
@@ -251,41 +246,17 @@
                         resultado.innerText = "🎉 " + dados.role_sorteado; 
                         resultado.classList.add('vencedor'); 
                         
-                        imgRole.src = "/static/" + dados.imagem_sorteada;
-                        imgRole.style.display = "block"; 
+                        if (dados.imagem_sorteada) {
+                            imgRole.src = "/static/" + dados.imagem_sorteada;
+                            imgRole.style.display = "block";
+                        } else {
+                            emojiRole.innerText = dados.emoji_sorteado || "💖";
+                            emojiRole.style.display = "flex";
+                        }
                         
                         botaoSurpresa.disabled = false; 
                     }, 2000);
                 });
-        });
-
-        // --- LÓGICA DO COFRE DO DIA DOS NAMORADOS ---
-        // Abre todo ano no dia 12 de junho e tranca de novo no dia seguinte.
-        const MENSAGEM_COFRE = "Feliz Dia dos Namorados, minha princesa! Agora a gente comemora essa data de maneira oficial, e eu quero comemorar com você em todos os próximos anos. EU TE AMO!";
-
-        const botaoNamorados = document.getElementById('botao-namorados');
-        function situacaoCofre() {
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
-            let data = new Date(hoje.getFullYear(), 5, 12);
-            if (hoje > data) data = new Date(hoje.getFullYear() + 1, 5, 12);
-            const faltam = Math.round((data - hoje) / 86400000);
-            return { aberto: faltam === 0, faltam };
-        }
-        const cofre = situacaoCofre();
-        if (cofre.aberto) {
-            document.getElementById('cofre-titulo').innerText = "Surpresa do Dia dos Namorados 🔓";
-            document.getElementById('cofre-contagem').innerText = "O cofre abriu! Toca aqui 💝";
-        } else {
-            document.getElementById('cofre-contagem').innerText =
-                "Abre em " + cofre.faltam + (cofre.faltam === 1 ? " dia" : " dias");
-        }
-        botaoNamorados.addEventListener('click', function() {
-            if (situacaoCofre().aberto) {
-                abrirModal(MENSAGEM_COFRE);
-            } else {
-                abrirModal("Apressadinha! Esse cofre está trancado a 7 chaves e só vai abrir no Dia dos Namorados.");
-            }
         });
 
         document.getElementById('btn-sim').addEventListener('click', function() {

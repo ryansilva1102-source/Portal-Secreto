@@ -179,7 +179,7 @@ p {
     margin-bottom: 20px;
 }
 
-.contador-box, .namoro-box {
+.contador-box {
     background-color: rgba(255, 182, 193, 0.2); 
     padding: 14px 10px;
     border-radius: 15px;
@@ -196,7 +196,7 @@ p {
     font-size: 0.95rem;
 }
 
-.contador-box strong, .namoro-tempo strong {
+.contador-box strong {
     font-size: 2rem;
     line-height: 1.1;
     color: #c71585; 
@@ -206,20 +206,11 @@ p {
     color: #555;
 }
 
-.namoro-box {
-    margin: 30px 0 0 0;
-    padding: 18px;
-}
-
-.namoro-tempo {
-    color: #555;
-    font-size: 1.1rem;
-}
-
-.namoro-tempo small {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.95rem;
+/* Caixa do namoro: ocupa a linha inteira, com destaque */
+.contador-namoro {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.35), rgba(199, 21, 133, 0.12));
+    border-style: solid;
 }
 
 /* --- LINHA DIVISÓRIA --- */
@@ -250,6 +241,10 @@ button:hover {
 }
 
 /* --- RESULTADO DA ROLETA (FRAME FIXO) --- */
+#botao-surpresa {
+    margin: 10px 0 30px 0;
+}
+
 #resultado {
     transition: all 0.3s ease; 
     margin-bottom: 25px; 
@@ -323,28 +318,6 @@ button:hover {
 }
 
 /* 3. Efeito Batimento Cardíaco (Pulse) no botão do Cofre */
-#botao-namorados {
-    background-color: #5c0f4c;
-    margin-top: 25px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    animation: pulsar 2.5s infinite; 
-}
-#botao-namorados:hover { background-color: #7a1466; }
-#cofre-contagem {
-    font-weight: 600;
-    opacity: 0.85;
-}
-
-@keyframes pulsar {
-    0% { transform: scale(1); box-shadow: 0 4px 10px rgba(92, 15, 76, 0.3); }
-    50% { transform: scale(1.03); box-shadow: 0 8px 20px rgba(92, 15, 76, 0.5); } 
-    100% { transform: scale(1); box-shadow: 0 4px 10px rgba(92, 15, 76, 0.3); }
-}
-
 /* --- IDEIA 2: RECADINHOS (CARTAS) --- */
 .recados-container {
     display: flex;
@@ -457,4 +430,17 @@ button:hover {
     color: #444;
     margin-bottom: 20px;
     line-height: 1.5;
+}
+
+/* Rolê sem foto: mostra um cartão com emoji */
+#emoji-role {
+    height: 200px;
+    border-radius: 15px;
+    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #ffd1e0, #ffe9d6);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    animation: aparecerSuave 0.5s ease;
 }

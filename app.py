@@ -10,13 +10,13 @@ app = Flask(__name__)
 # ============================================================
 DATA_CONHECEMOS = "2025-11-02"
 DATA_PRIMEIRO_BEIJO = "2026-02-14"
-# Coloque aqui a data do pedido de namoro, ex: "2026-03-20".
-# Enquanto estiver None, o contador de namoro não aparece.
-DATA_NAMORO = None
+# Dia do pedido de namoro (se colocar None, a caixinha some)
+DATA_NAMORO = "2026-05-24"
 
 # ============================================================
 #  ROLÊS DA ROLETA
 # ============================================================
+# Cada rolê pode ter uma "imagem" (arquivo na pasta static) ou só um "emoji".
 futuros_roles = [
     {"nome": "Piquenique e caminhada no Ibirapuera", "imagem": "role-ibira.jpg"},
     {"nome": "Explorar um restaurante novo em São Paulo", "imagem": "role-restaurante.jpg"},
@@ -24,6 +24,18 @@ futuros_roles = [
     {"nome": "Passeio de domingo na Avenida Paulista", "imagem": "role-paulista.jpg"},
     {"nome": "Noite de boliche ou fliperama", "imagem": "role-jogos.jpg"},
     {"nome": "Passar a tarde a passear na Liberdade e provar várias comidas diferentes", "imagem": "role-liberdade.jpg"},
+    {"nome": "Bate e volta para a praia", "imagem": "role-praia.jpg"},
+    {"nome": "Noite de pizza, cobertor e maratona de filmes em casa", "emoji": "🍕🎬"},
+    {"nome": "Roda de samba no fim de semana", "emoji": "🥁🎶"},
+    {"nome": "Visitar um museu juntos (MASP, Pinacoteca ou Catavento)", "emoji": "🖼️"},
+    {"nome": "Cozinhar uma receita nova juntos", "emoji": "👩‍🍳👨‍🍳"},
+    {"nome": "Ver o pôr do sol em um mirante de São Paulo", "emoji": "🌅"},
+    {"nome": "Café da manhã caprichado numa padaria bonita", "emoji": "🥐☕"},
+    {"nome": "Karaokê, valendo cantar mal mesmo", "emoji": "🎤"},
+    {"nome": "Dia de parque aquático", "emoji": "🌊"},
+    {"nome": "Festa junina ou quermesse", "emoji": "🌽🔥"},
+    {"nome": "Sorvete e passeio sem rumo pela cidade", "emoji": "🍦"},
+    {"nome": "Viagem de fim de semana para algum lugar novo", "emoji": "🧳✈️"},
 ]
 
 
@@ -53,7 +65,8 @@ def sortear():
     role_escolhido = random.choice(futuros_roles)
     return jsonify({
         'role_sorteado': role_escolhido['nome'],
-        'imagem_sorteada': role_escolhido['imagem']
+        'imagem_sorteada': role_escolhido.get('imagem'),
+        'emoji_sorteado': role_escolhido.get('emoji'),
     })
 
 
