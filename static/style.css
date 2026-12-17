@@ -444,3 +444,45 @@ button:hover {
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     animation: aparecerSuave 0.5s ease;
 }
+
+/* --- MÚSICAS --- */
+.musicas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.musicas iframe {
+    border-radius: 12px;
+    border: 0;
+}
+
+/* --- CARTA DO PEDIDO (maior, sempre aberta) --- */
+.recado-pedido {
+    background: linear-gradient(160deg, #fff 0%, #fff0f5 100%);
+    border: 2px solid #c71585;
+    border-radius: 16px;
+    padding: 22px 18px;
+    margin-top: 10px;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(199, 21, 133, 0.15);
+}
+.pedido-titulo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #c71585;
+    text-align: center;
+}
+.pedido-data {
+    text-align: center;
+    font-weight: 700;
+    color: #8a2be2;
+    opacity: 0.8;
+    margin-bottom: 14px;
+}
+.recado-pedido p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+    color: #444;
+}
+.recado-pedido p:last-child { margin-bottom: 0; }
