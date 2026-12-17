@@ -66,6 +66,7 @@ futuros_roles = [
     {"nome": "Festa junina ou quermesse"},
     {"nome": "Sorvete e passeio sem rumo pela cidade"},
     {"nome": "Viagem de fim de semana para algum lugar novo"},
+    {"nome": "Noite de motel"},
 ]
 
 
