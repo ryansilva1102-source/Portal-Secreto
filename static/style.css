@@ -14,8 +14,8 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 50px;
-    padding-bottom: 50px;
+    padding-top: 40px;
+    padding-bottom: 40px;
     margin: 0;
     
     /* Cor de texto: Escuro para contraste */
@@ -40,6 +40,18 @@ body {
     text-align: center;
     width: 90%; 
     max-width: 450px; 
+    box-sizing: border-box;
+}
+
+.subtitulo {
+    margin: 0 0 20px 0;
+    color: #c71585;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    body { padding-top: 16px; padding-bottom: 16px; }
+    .container { width: 94%; padding: 22px 16px; }
 }
 
 /* --- TIPOGRAFIA (TÍTULOS E TEXTOS) --- */
@@ -49,14 +61,17 @@ h1, h3 {
 
 h1 {
     color: #c71585; 
-    font-size: 2.8rem; /* Um pouco maior e mais imponente */
-    margin-bottom: 5px;
+    /* Ajusta sozinho: menor no celular, maior no computador */
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0 0 5px 0;
     text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.15); /* Sombra bem sutil */
 }
 
 h3 {
     color: #c71585; 
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 6.5vw, 2rem);
+    line-height: 1.2;
     margin-bottom: 10px;
 }
 
@@ -158,28 +173,53 @@ p {
 
 /* --- CONTADORES --- */
 .contadores {
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
     margin-bottom: 20px;
-    gap: 15px;
 }
 
-.contador-box {
+.contador-box, .namoro-box {
     background-color: rgba(255, 182, 193, 0.2); 
-    padding: 15px;
+    padding: 14px 10px;
     border-radius: 15px;
     border: 1px dashed rgba(199, 21, 133, 0.3); 
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
 }
 
-.contador-box p {
-    color: #333333; 
-    margin: 5px 0;
+.contador-titulo {
+    font-weight: 700;
+    color: #c71585;
+    font-size: 0.95rem;
 }
 
-.contador-box strong {
-    font-size: 24px;
+.contador-box strong, .namoro-tempo strong {
+    font-size: 2rem;
+    line-height: 1.1;
     color: #c71585; 
+}
+
+.contador-unidade {
+    color: #555;
+}
+
+.namoro-box {
+    margin: 30px 0 0 0;
+    padding: 18px;
+}
+
+.namoro-tempo {
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.namoro-tempo small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.95rem;
 }
 
 /* --- LINHA DIVISÓRIA --- */
@@ -284,7 +324,19 @@ button:hover {
 
 /* 3. Efeito Batimento Cardíaco (Pulse) no botão do Cofre */
 #botao-namorados {
+    background-color: #5c0f4c;
+    margin-top: 25px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
     animation: pulsar 2.5s infinite; 
+}
+#botao-namorados:hover { background-color: #7a1466; }
+#cofre-contagem {
+    font-weight: 600;
+    opacity: 0.85;
 }
 
 @keyframes pulsar {
@@ -341,7 +393,7 @@ button:hover {
 .botoes-pergunta {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 14px;
     margin-top: 20px;
 }
 #btn-sim {
@@ -368,4 +420,41 @@ button:hover {
 }
 @keyframes cair {
     to { transform: translateY(110vh) rotate(360deg); } /* Cai girando de leve */
+}
+/* --- JANELINHA (MODAL) --- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(92, 15, 76, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.modal.visivel {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-caixa {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 22px 22px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+.modal.visivel .modal-caixa { transform: scale(1); }
+#modal-texto {
+    font-size: 1.15rem;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.5;
 }

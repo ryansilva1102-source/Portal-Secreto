@@ -1,51 +1,61 @@
 from flask import Flask, render_template, jsonify
+import os
+import re
 import random
-from datetime import datetime
 
 app = Flask(__name__)
 
+# ============================================================
+#  DATAS ESPECIAIS (formato: ano, mês, dia)
+# ============================================================
+DATA_CONHECEMOS = "2025-11-02"
+DATA_PRIMEIRO_BEIJO = "2026-02-14"
+# Coloque aqui a data do pedido de namoro, ex: "2026-03-20".
+# Enquanto estiver None, o contador de namoro não aparece.
+DATA_NAMORO = None
+
+# ============================================================
+#  ROLÊS DA ROLETA
+# ============================================================
 futuros_roles = [
     {"nome": "Piquenique e caminhada no Ibirapuera", "imagem": "role-ibira.jpg"},
     {"nome": "Explorar um restaurante novo em São Paulo", "imagem": "role-restaurante.jpg"},
     {"nome": "Ida ao cinema com namoradeira em São Paulo", "imagem": "role-cinema.jpg"},
     {"nome": "Passeio de domingo na Avenida Paulista", "imagem": "role-paulista.jpg"},
     {"nome": "Noite de boliche ou fliperama", "imagem": "role-jogos.jpg"},
-    {"nome": "Passar a tarde a passear na Liberdade e provar várias comidas diferentes", "imagem": "role-liberdade.jpg"} # <-- A sua escolha com texto natural!
+    {"nome": "Passar a tarde a passear na Liberdade e provar várias comidas diferentes", "imagem": "role-liberdade.jpg"},
 ]
+
+
+def listar_fotos():
+    """Pega sozinho todas as fotos 'nossa-foto-N' da pasta static, em ordem.
+    Para colocar uma foto nova, basta salvar como nossa-foto-7.jpg, nossa-foto-8.jpg..."""
+    pasta = os.path.join(app.root_path, "static")
+    fotos = [f for f in os.listdir(pasta)
+             if re.fullmatch(r"nossa-foto-\d+\.(jpe?g|png|webp)", f, re.IGNORECASE)]
+    return sorted(fotos, key=lambda f: int(re.search(r"\d+", f).group()))
+
+
 @app.route('/')
 def home():
-    # Ajuste a data em que se conheceram
-    data_conhecemos = datetime(2025, 11, 2, 0, 0, 0)
-    
-    # Ajuste a data do primeiro beijo
-    data_beijo = datetime(2026, 2, 14, 0, 0, 0)
+    return render_template(
+        'index.html',
+        data_conhecemos=DATA_CONHECEMOS,
+        data_beijo=DATA_PRIMEIRO_BEIJO,
+        data_namoro=DATA_NAMORO,
+        fotos=listar_fotos(),
+        roles=[role['nome'] for role in futuros_roles],
+    )
 
-    agora = datetime.now()
-    
-    diferenca_conhecemos = agora - data_conhecemos
-    diferenca_beijo = agora - data_beijo
-
-    # Usando o atributo .days para pegar apenas o número de dias inteiros
-    dias_conhecemos = diferenca_conhecemos.days
-    dias_beijo = diferenca_beijo.days
-    
-    # Agora você passa 'dias_conhecemos' e 'dias_beijo' para o seu template HTML
-    # Extraímos só os nomes para a roleta girar no visual
-    nomes_roles = [role['nome'] for role in futuros_roles]
-
-    return render_template('index.html', 
-                            dias_conhecemos=dias_conhecemos, 
-                            dias_beijo=dias_beijo,
-                            roles=nomes_roles)
 
 @app.route('/sortear')
 def sortear():
-    # Sorteia um pacote completo (nome + imagem)
     role_escolhido = random.choice(futuros_roles)
     return jsonify({
         'role_sorteado': role_escolhido['nome'],
         'imagem_sorteada': role_escolhido['imagem']
     })
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', debug=True)
