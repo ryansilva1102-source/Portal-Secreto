@@ -94,7 +94,8 @@ p {
     
     /* A MÁGICA DA POLAROID: Fundo branco e borda inferior grossa */
     background-color: #ffffff;
-    padding: 12px 12px 45px 12px; 
+    padding: 12px 12px 10px 12px;
+    flex-direction: column;
     border-radius: 4px;
     box-shadow: 0 15px 35px rgba(0,0,0,0.12);
     margin: 20px auto;
@@ -432,14 +433,18 @@ button:hover {
     line-height: 1.5;
 }
 
-/* Rolê sem foto: mostra um cartão com emoji */
+/* Rolê sem foto: mostra um cartão com texto */
 #emoji-role {
     height: 200px;
     border-radius: 15px;
     margin-top: 25px;
     align-items: center;
     justify-content: center;
-    font-size: 4.5rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: #c71585;
+    padding: 20px;
+    text-align: center;
     background: linear-gradient(135deg, #ffd1e0, #ffe9d6);
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     animation: aparecerSuave 0.5s ease;
@@ -562,17 +567,16 @@ body.trancado { overflow: hidden; }
 
 /* --- LEGENDA NA POLAROID --- */
 .legenda-foto {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 8px;
+    margin-top: 10px;
+    min-height: 2.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     font-family: 'Dancing Script', cursive;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     color: #5c0f4c;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.15;
 }
 
 /* --- RELÓGIO DO NAMORO --- */

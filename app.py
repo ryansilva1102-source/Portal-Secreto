@@ -26,27 +26,27 @@ RESPOSTAS_ACEITAS = ["14/02", "14/2", "14/02/2026", "14/2/2026", "14/02/26",
 #  Foto sem legenda aqui aparece sem legenda.
 # ============================================================
 LEGENDAS = {
-    "nossa-foto-1.jpg": "O juiz e a coelhinha 🟨🐰",
-    "nossa-foto-2.jpg": "Sorriso de quem tá feliz demais 😁",
-    "nossa-foto-3.jpg": "Joinha de aprovação 👍",
-    "nossa-foto-4.jpg": "Rolezinho pela cidade ❤️",
-    "nossa-foto-5.jpg": "Juntinhos 🥰",
-    "nossa-foto-6.jpg": "Lado a lado, como sempre ✊",
-    "nossa-foto-7.jpg": "A estrela da festa ✨",
-    "nossa-foto-8.jpg": "Minha oradora favorita 🎤",
-    "nossa-foto-9.jpg": "O BK, protagonista da nossa história 🍔",
-    "nossa-foto-10.jpg": "Flagrada chegando 📸",
-    "nossa-foto-11.jpg": "Cara de espanto em dupla 😳",
-    "nossa-foto-12.jpg": "Eu dormindo e você rindo de mim 😴😂",
-    "nossa-foto-13.jpg": "Beijinho no meu melhor sorriso de Halloween 🎃",
-    "nossa-foto-14.jpg": "A gente arrumadinho 💫",
-    "nossa-foto-15.jpg": "Thermas de São Pedro 🌊",
+    "nossa-foto-1.jpg": "Dia do primeiro beijo",
+    "nossa-foto-2.jpg": "Nosso primeiro encontro",
+    "nossa-foto-3.jpg": "Ação de Natal cortando papeizinhos",
+    "nossa-foto-4.jpg": "PETISTAS ⭐️",
+    "nossa-foto-5.jpg": "Negócio chato na Sanfran...",
+    "nossa-foto-6.jpg": "...mas sempre juntos",
+    "nossa-foto-7.jpg": "Louca, bêbada, apetitosa",
+    "nossa-foto-8.jpg": "Minha secretária",
+    "nossa-foto-9.jpg": "Pré-Carnavaxis ao lado do nosso amigo BK",
+    "nossa-foto-10.jpg": "Carona até o Jabaquara (praticamente a primeira vez que dirigi pra fora de Diadema)",
+    "nossa-foto-11.jpg": "Festa do Zé Antonio e seu incrível suco de coco que demorou MUITO",
+    "nossa-foto-12.jpg": "Dia do desastre no JET",
+    "nossa-foto-13.jpg": "JPT Halloween",
+    "nossa-foto-14.jpg": "Nós dois chiquetosos no aniversário na Marinoca",
+    "nossa-foto-15.jpg": "Thermas de muito toboágua e piscina de ondas",
 }
 
 # ============================================================
 #  ROLÊS DA ROLETA
 # ============================================================
-# Cada rolê pode ter uma "imagem" (arquivo na pasta static) ou só um "emoji".
+# Rolês com "imagem" mostram a foto; os sem imagem mostram um cartãozinho.
 futuros_roles = [
     {"nome": "Piquenique e caminhada no Ibirapuera", "imagem": "role-ibira.jpg"},
     {"nome": "Explorar um restaurante novo em São Paulo", "imagem": "role-restaurante.jpg"},
@@ -55,17 +55,17 @@ futuros_roles = [
     {"nome": "Noite de boliche ou fliperama", "imagem": "role-jogos.jpg"},
     {"nome": "Passar a tarde a passear na Liberdade e provar várias comidas diferentes", "imagem": "role-liberdade.jpg"},
     {"nome": "Bate e volta para a praia", "imagem": "role-praia.jpg"},
-    {"nome": "Noite de pizza, cobertor e maratona de filmes em casa", "emoji": "🍕🎬"},
-    {"nome": "Roda de samba no fim de semana", "emoji": "🥁🎶"},
-    {"nome": "Visitar um museu juntos (MASP, Pinacoteca ou Catavento)", "emoji": "🖼️"},
-    {"nome": "Cozinhar uma receita nova juntos", "emoji": "👩‍🍳👨‍🍳"},
-    {"nome": "Ver o pôr do sol em um mirante de São Paulo", "emoji": "🌅"},
-    {"nome": "Café da manhã caprichado numa padaria bonita", "emoji": "🥐☕"},
-    {"nome": "Karaokê, valendo cantar mal mesmo", "emoji": "🎤"},
-    {"nome": "Dia de parque aquático", "emoji": "🌊"},
-    {"nome": "Festa junina ou quermesse", "emoji": "🌽🔥"},
-    {"nome": "Sorvete e passeio sem rumo pela cidade", "emoji": "🍦"},
-    {"nome": "Viagem de fim de semana para algum lugar novo", "emoji": "🧳✈️"},
+    {"nome": "Noite de pizza, cobertor e maratona de filmes em casa"},
+    {"nome": "Roda de samba no fim de semana"},
+    {"nome": "Visitar um museu juntos (MASP, Pinacoteca ou Catavento)"},
+    {"nome": "Cozinhar uma receita nova juntos"},
+    {"nome": "Ver o pôr do sol em um mirante de São Paulo"},
+    {"nome": "Café da manhã caprichado numa padaria bonita"},
+    {"nome": "Karaokê, valendo cantar mal mesmo"},
+    {"nome": "Dia de parque aquático"},
+    {"nome": "Festa junina ou quermesse"},
+    {"nome": "Sorvete e passeio sem rumo pela cidade"},
+    {"nome": "Viagem de fim de semana para algum lugar novo"},
 ]
 
 
