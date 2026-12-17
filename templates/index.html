@@ -9,6 +9,20 @@
 </head>
 <body>
 
+    <!-- TELA DE ENTRADA SECRETA -->
+    <div id="portal" class="portal">
+        <div class="portal-caixa">
+            <div class="portal-cadeado">🔐</div>
+            <h1>Portal Secreto</h1>
+            <p class="portal-pergunta">{{ pergunta_secreta }}</p>
+            <form id="portal-form" autocomplete="off">
+                <input id="portal-resposta" type="text" placeholder="Sua resposta..." aria-label="Resposta">
+                <button type="submit">Entrar 💗</button>
+            </form>
+            <p id="portal-erro" class="portal-erro"></p>
+        </div>
+    </div>
+
     <div class="container">
         <h1>O presentinho para Ana Carolina</h1>
         <p class="subtitulo">(minha gatinha 💗)</p>
@@ -25,7 +39,8 @@
             <h3>Nossas Lembranças</h3>
             
             <div class="carrossel-container">
-                <img src="{{ url_for('static', filename=fotos[0]) if fotos else '' }}" alt="Nós dois" id="foto-atual" class="foto-casal">
+                <img src="{{ url_for('static', filename=fotos[0].arquivo) if fotos else '' }}" alt="Nós dois" id="foto-atual" class="foto-casal">
+                <div class="legenda-foto" id="legenda-foto">{{ fotos[0].legenda if fotos else '' }}</div>
                 <button class="seta anterior" onclick="mudarFoto(-1)" aria-label="Foto anterior">&#10094;</button>
                 <button class="seta proxima" onclick="mudarFoto(1)" aria-label="Próxima foto">&#10095;</button>
             </div>
@@ -49,6 +64,7 @@
                 <span class="contador-titulo">💍 Namorando oficialmente há</span>
                 <strong id="cont-namoro">0</strong>
                 <span class="contador-unidade" id="cont-namoro-detalhe">dias</span>
+                <span class="relogio" id="cont-namoro-relogio"></span>
             </div>
             {% endif %}
         </div>
@@ -61,6 +77,14 @@
         <div id="resultado"></div>
         <img id="imagem-role" src="" alt="Imagem do rolê sorteado" style="display: none;">
         <div id="emoji-role" style="display: none;"></div>
+        <button id="botao-feito" style="display: none;"></button>
+
+        <div class="roles-feitos">
+            <h3>Rolês que já fizemos ✅</h3>
+            <p id="roles-feitos-contagem"></p>
+            <div id="roles-feitos-lista"></div>
+            <small class="roles-feitos-dica">Toque num rolê para desmarcar</small>
+        </div>
 
         <hr>
 
@@ -152,6 +176,42 @@
     </div>
 
     <script>
+        // --- TELA DE ENTRADA SECRETA ---
+        const respostasAceitas = {{ respostas_aceitas | tojson }};
+        function normalizar(t) {
+            return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+        }
+        const portal = document.getElementById('portal');
+        function liberarPortal() {
+            portal.classList.add('aberto');
+            document.body.classList.remove('trancado');
+            setTimeout(() => portal.remove(), 900);
+        }
+        let jaEntrou = false;
+        try { jaEntrou = sessionStorage.getItem('portalAberto') === 'sim'; } catch (e) {}
+        if (jaEntrou) {
+            portal.remove();
+        } else {
+            document.body.classList.add('trancado');
+            document.getElementById('portal-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const campo = document.getElementById('portal-resposta');
+                const ok = respostasAceitas.some(r => normalizar(r) === normalizar(campo.value));
+                const erro = document.getElementById('portal-erro');
+                if (ok) {
+                    try { sessionStorage.setItem('portalAberto', 'sim'); } catch (e) {}
+                    erro.innerText = "";
+                    liberarPortal();
+                } else {
+                    erro.innerText = "Hmm, acho que não... tenta de novo 😏";
+                    const caixa = document.querySelector('.portal-caixa');
+                    caixa.classList.remove('tremer');
+                    void caixa.offsetWidth;
+                    caixa.classList.add('tremer');
+                }
+            });
+        }
+
         // --- JANELINHA BONITA (no lugar do alert) ---
         function abrirModal(texto) {
             document.getElementById('modal-texto').innerText = texto;
@@ -183,16 +243,29 @@
             const partes = [];
             if (anos) partes.push(anos + (anos === 1 ? ' ano' : ' anos'));
             if (meses) partes.push(meses + (meses === 1 ? ' mês' : ' meses'));
-            document.getElementById('cont-namoro').innerText = diasDesde("{{ data_namoro }}");
+
+            const totalSeg = Math.floor((agora - inicio) / 1000);
+            const dias = Math.floor(totalSeg / 86400);
+            const h = Math.floor(totalSeg % 86400 / 3600);
+            const m = Math.floor(totalSeg % 3600 / 60);
+            const seg = totalSeg % 60;
+            const dois = n => String(n).padStart(2, '0');
+
+            document.getElementById('cont-namoro').innerText = dias;
             document.getElementById('cont-namoro-detalhe').innerText =
                 'dias' + (partes.length ? ' (' + partes.join(' e ') + ')' : '');
+            document.getElementById('cont-namoro-relogio').innerText =
+                dois(h) + 'h ' + dois(m) + 'min ' + dois(seg) + 's';
         }
         atualizarNamoro();
+        setInterval(atualizarNamoro, 1000);
         {% endif %}
 
         // --- LÓGICA DO CARROSSEL DE FOTOS ---
         // As fotos vêm sozinhas da pasta static (nossa-foto-1, nossa-foto-2, ...)
-        const listaFotos = {{ fotos | tojson }}.map(f => "/static/" + f);
+        const fotosDados = {{ fotos | tojson }};
+        const listaFotos = fotosDados.map(f => "/static/" + f.arquivo);
+        const elementoLegenda = document.getElementById('legenda-foto');
 
         let indexAtual = 0;
         const elementoFoto = document.getElementById('foto-atual');
@@ -218,6 +291,7 @@
 
         function atualizarExibicao() {
             elementoFoto.src = listaFotos[indexAtual];
+            elementoLegenda.innerText = fotosDados[indexAtual].legenda;
             for (let i = 0; i < pontos.length; i++) {
                 pontos[i].classList.toggle('ativo', i === indexAtual);
             }
@@ -233,45 +307,103 @@
             toqueInicioX = null;
         });
 
-        // --- LÓGICA DA ROLETA DE ROLÊS (AGORA SEGURA COM O "SAFE") ---
+        // --- LÓGICA DA ROLETA DE ROLÊS ---
         const botaoSurpresa = document.getElementById('botao-surpresa');
         const resultado = document.getElementById('resultado');
-        const listaRoles = {{ roles | tojson | safe }}; 
+        const botaoFeito = document.getElementById('botao-feito');
+        const imgRole = document.getElementById('imagem-role');
+        const emojiRole = document.getElementById('emoji-role');
+        const listaRoles = {{ roles | tojson | safe }};
+        let roleAtual = null;
         let roletaInterval;
+
+        // Rolês feitos ficam guardados no próprio celular/navegador
+        function lerFeitos() {
+            try { return JSON.parse(localStorage.getItem('rolesFeitos')) || []; }
+            catch (e) { return []; }
+        }
+        function salvarFeitos(lista) {
+            try { localStorage.setItem('rolesFeitos', JSON.stringify(lista)); } catch (e) {}
+        }
+        function caminhoImagem(nome) { return "/static/" + nome; }
+
+        function atualizarBotaoFeito() {
+            if (!roleAtual) { botaoFeito.style.display = "none"; return; }
+            const feito = lerFeitos().includes(roleAtual.nome);
+            botaoFeito.innerText = feito ? "Já fizemos esse ✅ (desmarcar)" : "Marcar como feito ✅";
+            botaoFeito.classList.toggle('marcado', feito);
+            botaoFeito.style.display = "inline-block";
+        }
+
+        function mostrarFeitos() {
+            const feitos = lerFeitos().filter(n => listaRoles.some(r => r.nome === n));
+            document.getElementById('roles-feitos-contagem').innerText =
+                feitos.length + " de " + listaRoles.length + " rolês concluídos";
+            const lista = document.getElementById('roles-feitos-lista');
+            lista.innerHTML = "";
+            if (!feitos.length) {
+                lista.innerHTML = '<span class="roles-vazio">Nenhum ainda... bora sortear o primeiro! 🎲</span>';
+            }
+            feitos.forEach(nome => {
+                const chip = document.createElement('span');
+                chip.className = 'chip-feito';
+                chip.innerText = "✅ " + nome;
+                chip.onclick = () => alternarFeito(nome);
+                lista.appendChild(chip);
+            });
+            document.querySelector('.roles-feitos-dica').style.display = feitos.length ? 'block' : 'none';
+        }
+
+        function alternarFeito(nome) {
+            let feitos = lerFeitos();
+            feitos = feitos.includes(nome) ? feitos.filter(n => n !== nome) : feitos.concat(nome);
+            salvarFeitos(feitos);
+            mostrarFeitos();
+            atualizarBotaoFeito();
+        }
+
+        botaoFeito.addEventListener('click', () => alternarFeito(roleAtual.nome));
 
         botaoSurpresa.addEventListener('click', function() {
             botaoSurpresa.disabled = true;
-            resultado.classList.remove('vencedor'); 
-            const imgRole = document.getElementById('imagem-role');
-            const emojiRole = document.getElementById('emoji-role');
+            resultado.classList.remove('vencedor');
             imgRole.style.display = "none";
             emojiRole.style.display = "none";
+            roleAtual = null;
+            atualizarBotaoFeito();
 
             roletaInterval = setInterval(() => {
-                let roleAleatorio = listaRoles[Math.floor(Math.random() * listaRoles.length)];
-                resultado.innerText = "🔄 " + roleAleatorio;
+                const r = listaRoles[Math.floor(Math.random() * listaRoles.length)];
+                resultado.innerText = "🔄 " + r.nome;
             }, 100);
 
-            fetch('/sortear')
-                .then(resposta => resposta.json())
-                .then(dados => {
-                    setTimeout(() => {
-                        clearInterval(roletaInterval); 
-                        resultado.innerText = "🎉 " + dados.role_sorteado; 
-                        resultado.classList.add('vencedor'); 
-                        
-                        if (dados.imagem_sorteada) {
-                            imgRole.src = "/static/" + dados.imagem_sorteada;
-                            imgRole.style.display = "block";
-                        } else {
-                            emojiRole.innerText = dados.emoji_sorteado || "💖";
-                            emojiRole.style.display = "flex";
-                        }
-                        
-                        botaoSurpresa.disabled = false; 
-                    }, 2000);
-                });
+            // Sorteia entre os que ainda não foram feitos
+            const feitos = lerFeitos();
+            let opcoes = listaRoles.filter(r => !feitos.includes(r.nome));
+            const todosFeitos = opcoes.length === 0;
+            if (todosFeitos) opcoes = listaRoles;
+            const escolhido = opcoes[Math.floor(Math.random() * opcoes.length)];
+
+            setTimeout(() => {
+                clearInterval(roletaInterval);
+                roleAtual = escolhido;
+                resultado.innerText = "🎉 " + escolhido.nome;
+                resultado.classList.add('vencedor');
+
+                if (escolhido.imagem) {
+                    imgRole.src = caminhoImagem(escolhido.imagem);
+                    imgRole.style.display = "block";
+                } else {
+                    emojiRole.innerText = escolhido.emoji || "💖";
+                    emojiRole.style.display = "flex";
+                }
+                atualizarBotaoFeito();
+                botaoSurpresa.disabled = false;
+                if (todosFeitos) abrirModal("Vocês já fizeram TODOS os rolês! 🏆 Hora de repetir os favoritos (ou me pedir rolês novos).");
+            }, 2000);
         });
+
+        mostrarFeitos();
 
         document.getElementById('btn-sim').addEventListener('click', function() {
             abrirModal("Ufa! Ainda bem, porque eu não ia aceitar outra resposta! Eu te amo, gatinha!");

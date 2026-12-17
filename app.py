@@ -14,6 +14,36 @@ DATA_PRIMEIRO_BEIJO = "2026-02-14"
 DATA_NAMORO = "2026-05-24"
 
 # ============================================================
+#  TELA DE ENTRADA SECRETA
+# ============================================================
+PERGUNTA_SECRETA = "Qual foi o dia do nosso primeiro beijo?"
+# Respostas aceitas (maiúsculas, espaços e acentos não importam)
+RESPOSTAS_ACEITAS = ["14/02", "14/2", "14/02/2026", "14/2/2026", "14/02/26",
+                     "14 de fevereiro", "14 de fevereiro de 2026", "1402"]
+
+# ============================================================
+#  LEGENDAS DAS FOTOS (nome do arquivo -> legenda)
+#  Foto sem legenda aqui aparece sem legenda.
+# ============================================================
+LEGENDAS = {
+    "nossa-foto-1.jpg": "O juiz e a coelhinha 🟨🐰",
+    "nossa-foto-2.jpg": "Sorriso de quem tá feliz demais 😁",
+    "nossa-foto-3.jpg": "Joinha de aprovação 👍",
+    "nossa-foto-4.jpg": "Rolezinho pela cidade ❤️",
+    "nossa-foto-5.jpg": "Juntinhos 🥰",
+    "nossa-foto-6.jpg": "Lado a lado, como sempre ✊",
+    "nossa-foto-7.jpg": "A estrela da festa ✨",
+    "nossa-foto-8.jpg": "Minha oradora favorita 🎤",
+    "nossa-foto-9.jpg": "O BK, protagonista da nossa história 🍔",
+    "nossa-foto-10.jpg": "Flagrada chegando 📸",
+    "nossa-foto-11.jpg": "Cara de espanto em dupla 😳",
+    "nossa-foto-12.jpg": "Eu dormindo e você rindo de mim 😴😂",
+    "nossa-foto-13.jpg": "Beijinho no meu melhor sorriso de Halloween 🎃",
+    "nossa-foto-14.jpg": "A gente arrumadinho 💫",
+    "nossa-foto-15.jpg": "Thermas de São Pedro 🌊",
+}
+
+# ============================================================
 #  ROLÊS DA ROLETA
 # ============================================================
 # Cada rolê pode ter uma "imagem" (arquivo na pasta static) ou só um "emoji".
@@ -55,8 +85,10 @@ def home():
         data_conhecemos=DATA_CONHECEMOS,
         data_beijo=DATA_PRIMEIRO_BEIJO,
         data_namoro=DATA_NAMORO,
-        fotos=listar_fotos(),
-        roles=[role['nome'] for role in futuros_roles],
+        fotos=[{"arquivo": f, "legenda": LEGENDAS.get(f, "")} for f in listar_fotos()],
+        roles=futuros_roles,
+        pergunta_secreta=PERGUNTA_SECRETA,
+        respostas_aceitas=RESPOSTAS_ACEITAS,
     )
 
 

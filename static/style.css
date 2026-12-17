@@ -501,3 +501,129 @@ button:hover {
 }
 .recado-pedido p:last-child { margin-bottom: 0; }
 .recado-pedido:not(.aberto) .pedido-data { margin-bottom: 4px; }
+
+/* --- TELA DE ENTRADA SECRETA --- */
+body.trancado { overflow: hidden; }
+.portal {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #5c0f4c 0%, #c71585 55%, #ff69b4 100%);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.portal.aberto {
+    opacity: 0;
+    transform: scale(1.15);
+    pointer-events: none;
+}
+.portal-caixa {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    padding: 30px 22px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.portal-cadeado { font-size: 3rem; }
+.portal-caixa h1 { margin: 5px 0 10px; }
+.portal-pergunta { margin-bottom: 18px; font-weight: 600; }
+#portal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#portal-resposta {
+    font: inherit;
+    font-size: 1.1rem;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #ffb6c1;
+    outline: none;
+    text-align: center;
+}
+#portal-resposta:focus { border-color: #c71585; }
+.portal-erro {
+    color: #c0392b;
+    font-weight: 600;
+    min-height: 1.4em;
+    margin: 12px 0 0;
+}
+.tremer { animation: tremer 0.4s ease; }
+@keyframes tremer {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* --- LEGENDA NA POLAROID --- */
+.legenda-foto {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.35rem;
+    color: #5c0f4c;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- RELÓGIO DO NAMORO --- */
+.relogio {
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: #c71585;
+    letter-spacing: 0.5px;
+}
+
+/* --- ROLÊS JÁ FEITOS --- */
+#botao-feito {
+    margin-top: 18px;
+    background-color: #fff;
+    color: #c71585;
+    border: 2px solid #c71585;
+    box-shadow: none;
+    padding: 12px 22px;
+}
+#botao-feito.marcado {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #fff;
+}
+.roles-feitos {
+    margin-top: 30px;
+    padding: 18px 14px;
+    border-radius: 15px;
+    background: rgba(40, 167, 69, 0.07);
+    border: 1px dashed rgba(40, 167, 69, 0.4);
+}
+.roles-feitos h3 { font-size: 1.6rem; margin: 0 0 4px; }
+#roles-feitos-contagem { margin: 0 0 12px; font-weight: 700; }
+#roles-feitos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+.chip-feito {
+    background: #fff;
+    border: 1px solid rgba(40, 167, 69, 0.5);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.roles-vazio { color: #777; font-style: italic; }
+.roles-feitos-dica {
+    display: block;
+    margin-top: 10px;
+    color: #888;
+}
