@@ -28,8 +28,9 @@
         
         <h3>As trilhas sonoras que nos definem:</h3>
         <div class="musicas">
-            <iframe src="https://open.spotify.com/embed/track/7Elw15XWLpOi4qzHyAwa9e?utm_source=generator" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            <iframe src="https://open.spotify.com/embed/track/08R6gNhlExF03Sjg00AeSS?utm_source=generator" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            {% for musica in musicas %}
+            <iframe src="https://open.spotify.com/embed/track/{{ musica }}?utm_source=generator" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Música {{ loop.index }}"></iframe>
+            {% endfor %}
         </div>
         
         <hr>

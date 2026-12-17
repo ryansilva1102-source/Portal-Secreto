@@ -14,6 +14,18 @@ DATA_PRIMEIRO_BEIJO = "2026-02-14"
 DATA_NAMORO = "2026-05-24"
 
 # ============================================================
+#  MÚSICAS (código da música no Spotify: open.spotify.com/track/CÓDIGO)
+# ============================================================
+MUSICAS = [
+    "7Elw15XWLpOi4qzHyAwa9e",
+    "08R6gNhlExF03Sjg00AeSS",  # Água de Chuva no Mar
+    "6LHDP5yKHUIQxeml0YKUQy",
+    "5IAx5ePf9QztrT7MqdCyDT",
+    "7JIuqL4ZqkpfGKQhYlrirs",
+    "5XlSsxpTi0usJnQSUwBORk",
+]
+
+# ============================================================
 #  TELA DE ENTRADA SECRETA
 # ============================================================
 PERGUNTA_SECRETA = "Qual foi o dia do nosso primeiro beijo?"
@@ -89,6 +101,7 @@ def home():
         data_namoro=DATA_NAMORO,
         fotos=[{"arquivo": f, "legenda": LEGENDAS.get(f, "")} for f in listar_fotos()],
         roles=futuros_roles,
+        musicas=MUSICAS,
         pergunta_secreta=PERGUNTA_SECRETA,
         respostas_aceitas=RESPOSTAS_ACEITAS,
     )
