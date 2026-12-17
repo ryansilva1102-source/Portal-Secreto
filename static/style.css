@@ -465,7 +465,21 @@ button:hover {
     margin-top: 10px;
     text-align: left;
     box-shadow: 0 10px 25px rgba(199, 21, 133, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
+.pedido-texto { display: none; }
+.recado-pedido.aberto .pedido-texto {
+    display: block;
+    animation: aparecerSuave 0.4s ease;
+}
+.pedido-dica {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #c71585;
+    opacity: 0.7;
+}
+.recado-pedido.aberto .pedido-dica { display: none; }
 .pedido-titulo {
     font-family: 'Dancing Script', cursive;
     font-size: 2rem;
@@ -486,3 +500,4 @@ button:hover {
     color: #444;
 }
 .recado-pedido p:last-child { margin-bottom: 0; }
+.recado-pedido:not(.aberto) .pedido-data { margin-bottom: 4px; }
