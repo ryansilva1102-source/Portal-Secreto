@@ -393,7 +393,7 @@
                     imgRole.src = caminhoImagem(escolhido.imagem);
                     imgRole.style.display = "block";
                 } else {
-                    emojiRole.innerText = "Esse ainda não tem foto. A primeira vai ser a nossa.";
+                    emojiRole.innerText = escolhido.texto || "Esse ainda não tem foto. A primeira vai ser a nossa.";
                     emojiRole.style.display = "flex";
                 }
                 atualizarBotaoFeito();

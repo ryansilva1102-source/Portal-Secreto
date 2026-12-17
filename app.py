@@ -46,7 +46,8 @@ LEGENDAS = {
 # ============================================================
 #  ROLÊS DA ROLETA
 # ============================================================
-# Rolês com "imagem" mostram a foto; os sem imagem mostram um cartãozinho.
+# Rolês com "imagem" mostram a foto; os sem imagem mostram um cartãozinho
+# com o "texto" do rolê (ou uma frase padrão, se não tiver).
 futuros_roles = [
     {"nome": "Piquenique e caminhada no Ibirapuera", "imagem": "role-ibira.jpg"},
     {"nome": "Explorar um restaurante novo em São Paulo", "imagem": "role-restaurante.jpg"},
@@ -66,7 +67,7 @@ futuros_roles = [
     {"nome": "Festa junina ou quermesse"},
     {"nome": "Sorvete e passeio sem rumo pela cidade"},
     {"nome": "Viagem de fim de semana para algum lugar novo"},
-    {"nome": "Noite de motel"},
+    {"nome": "Noite de motel", "texto": "Essa foto a gente não vai colocar aqui."},
 ]
 
 
